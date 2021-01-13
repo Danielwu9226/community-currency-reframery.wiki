@@ -260,8 +260,7 @@ P99.9 < 5 minute transaction availability needs to be maintained. Users will be 
 
 > Must identify the client and have personal information.
 
-> 
-Must record every single transaction according to Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (PCMLTFR).
+> Must record every single transaction according to Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (PCMLTFR).
 
 > Must have ongoing monitoring to detect suspicious transactions, which need to be reported to FINTRAC.
 
@@ -285,6 +284,26 @@ The project is easily reusable, as the code is stored on Github’s servers, and
 
 ### 3.5.5 Portability
 Certain parts of the software can be easily ported to other platforms, whereas other parts are not so trivial. It is easy to change the host from AWS to other platforms such as Azure. However, changing languages or frameworks is not so trivial, as changing from Flask to another backend framework will require a complete rewrite of the code. Changing to a different blockchain from the Ethereum Blockchain will be extremely difficult, as DANC coin was built using the Ethereum network. If the blockchain were to be changed, a copy of the current Ethereum blockchain would need to be stored to verify previous transactions, and going forward a new blockchain will be verifying current and future transactions. Hence, changing the blockchain would not be very easy to implement.  
+
+### 3.5.6 Cost
+|Service| Price/Month| Description|
+|----|----|----|
+|AWS EC2|$37.34|Amazon EC2 service on a x1.large server.|
+|AWS SNS|$1.43|2000 GET / POST requests per month, 5 GB data transfer per month. |
+|AWS CloudFront|$0.50|Distribute traffic to decrease page load times for users.|
+|AWS RDS|$42.56|Amazon RDS service on a db.m1.small SQL database server.|
+|Ethereum Network Cost|$60.00|Assuming 100 transactions / month, at an average of 60 cents / transaction to be confirmed. [6]|
+
+In total, the project is estimated to cost $141.83 per month.
+
+### 3.5.7 Deadline
+The final deadline for this course is April 5, 2021, hence it must be completed within 6 months, and be presented to the key stakeholders in April 2021.
+
+### 3.5.8 Proof of Concept
+2 proof of concepts will be created and delivered, each with increasing / more refined features. Feedback for each of the proof of concepts will be taken into account from key stakeholders, to improve on the final product.
+
+
+
 
 
 
