@@ -222,6 +222,73 @@ Scalability – backend will be hosted on AWS, no changes seen here. AWS will be
 
 - Code:
 
+### 3.3.3 Reliability
+P99.9 reliability needs to be maintained due to the sensitive subject of transferring digital currency. The team will take the following steps to ensure high reliability.
+
+|ID| Topic| Description|
+|---|---|---|
+|3.3.3-1|Fault avoidance| Standardized programming practices such as peer reviews will be practiced to avoid bugs making its way into the codebase.|
+|3.3.3-2|Fault detection| Standardized testing when committing code to the codebase.|
+
+- Design:
+> Configuration:
+Fault avoidance – currently practicing standard programming practices such as peer reviews to avoid bugs in codebase. Anticipated changes seen here with more interaction with clients and their backend team to further prevent bugs and smoothen the system. 
+
+- Code:
+
+### 3.3.4 Availability
+P99.9 < 5 minute transaction availability needs to be maintained. Users will be using the service at all hours of the day so downtime needs to be at a minimum. AWS handles most of the availability concerns such as data duplication. However, relying on the Ethereum network poses an unpreventable availability risk. Due to this, transaction history will be backed up and archived on a regular schedule.
+
+- Design:
+- Code:
+
+## 3.4 Compliance
+- Need to register as Money Service Businesses (MSB).
+> Need to register with FINTRAC
+
+> Must meet all obligations under PCMLTFA and other regulations
+
+> Must have a senior compliance officer to implement and have oversight of the compliance program.
+
+> Develop compliance policies and procedures, which must be approved by a senior compliance officer 
+
+> Must develop and document a risk assessment, which includes measures to mitigate risk.
+
+> Review compliance program every two years.  
+
+- Know Your Client Compliance: 
+
+> Must identify the client and have personal information.
+
+> 
+Must record every single transaction according to Proceeds of Crime (Money Laundering) and Terrorist Financing Regulations (PCMLTFR).
+
+> Must have ongoing monitoring to detect suspicious transactions, which need to be reported to FINTRAC.
+
+> Re-assess client-risk based on their transactions and activities.
+
+> Must report all transfers (within 5 days) of more than $10,000 CAD within a single transaction, or in multiple transactions over a 24 hour period.
+
+
+## 3.5
+### 3.5.1 Installation
+Installation will occur via server environments, which will have configurations to be deployed. The deployment server url will need to be specified, and will auto-deploy to the server url in the .env file. A minimal server will be setup and will be deployed on AWS. The software is expected to run as the Python 3.7 interpreter runs on AWS Linux, which will be our target operating system. PostgreSQL will also run smoothly on AWS Linux.
+
+### 3.5.2 Distribution
+The code will be hosted on Github’s servers, and the AWS Linux server access will be distributed to key stakeholders. The blockchain will be distributed on the Ethereum Network, and the backend will be hosted on AWS to minimize downtime and make distribution easy, as Amazon’s servers worldwide will be able to deliver content to geographically distributed areas, due to their high amount of servers.
+
+### 3.5.3 Maintainability
+The code that will be written will use abstract classes, interfaces, have documentation, and have comments that describe the functionality of the program. This will make the code maintainable for future developers who aim to add functionality to the project.
+
+### 3.5.4 Reusability
+The project is easily reusable, as the code is stored on Github’s servers, and other developers working on the project can continue developing the codebase.
+
+### 3.5.5 Portability
+Certain parts of the software can be easily ported to other platforms, whereas other parts are not so trivial. It is easy to change the host from AWS to other platforms such as Azure. However, changing languages or frameworks is not so trivial, as changing from Flask to another backend framework will require a complete rewrite of the code. Changing to a different blockchain from the Ethereum Blockchain will be extremely difficult, as DANC coin was built using the Ethereum network. If the blockchain were to be changed, a copy of the current Ethereum blockchain would need to be stored to verify previous transactions, and going forward a new blockchain will be verifying current and future transactions. Hence, changing the blockchain would not be very easy to implement.  
+
+
+
+
 
 
 
