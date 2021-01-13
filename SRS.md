@@ -48,6 +48,7 @@ The following definitions will be assumed throughout the rest of the document.
 ## 1.4 Overview 
 There are multiple parts of this document. First part will provide an overall description of the system-to-be, it will begin with the methodologies used, as well as any programming library collection, frameworks, API, and the necessary technical and cloud tooling for the system to operate correctly. The product’s assumptions, characteristics, constraints, dependencies, functions will be examined. The second part of the document will specify the requirements for the system-to-be. Document both functional and non-functional requirements required of the system. 
 
+# 2
 ## 2.1 Product Perspective
   The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.).
 
@@ -123,6 +124,7 @@ There is no maintenance or support currently for the application as it is in the
 BlockChainBoyz:
 Back-end team that is developing the Ethereum blockchain application, user database, transaction logs, etc.
 
+# 3
 ## 3.1 External Interfaces 
 ### 3.1.1 User interfaces (“API that you will offer to the UI”)
 |ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
@@ -302,6 +304,24 @@ The final deadline for this course is April 5, 2021, hence it must be completed 
 ### 3.5.8 Proof of Concept
 2 proof of concepts will be created and delivered, each with increasing / more refined features. Feedback for each of the proof of concepts will be taken into account from key stakeholders, to improve on the final product.
 
+# 4. Verification
+ 
+Manual and automated testing will both be conducted. Two types of automated testing will be conducted - unit testing and integration testing. Each individual functionality will be tested both manually and automatically via the pytest module in Python 3. 95% code coverage will be aimed for while testing functionality. Testing the authentication side of our application can be done by providing mock data to see if the application responds correctly. Testing the transactions will need to be performed carefully to ensure the correct amount of money is being transferred to the correct wallet. Apart from these, error messages will also be tested to tell users if they run into an issue, such as insufficient funds, or incorrect login credentials.  
+
+# APPENDIX 
+
+[1] Frankenfield, Jake. "Smart Contracts: What You Need to Know." Investopedia. August 29, 2020. Accessed October 18, 2020. https://www.investopedia.com/terms/s/smart-contracts.asp.
+
+[2] Etherscan. “Ethereum average block time chart” etherscan Oct 18, 2020. Accessed October 18, 2020. https://etherscan.io/chart/blocktime.
+
+[3] Stauffer, Jared. "What Is a Block Confirmation on Ethereum?" Medium. March 13, 2019. Accessed October 18, 2020. https://medium.com/@jaredstauffer/what-is-a-block-confirmation-on-ethereum-e27d29ca8c01.
+
+
+[4] Auth0.com. "JSON Web Tokens Introduction." JSON Web Token Introduction. Accessed October 18, 2020. https://jwt.io/introduction/.
+
+[5] "51% Attack." Privacy Canada. September 04, 2020. Accessed October 18, 2020. https://privacycanada.net/cryptocurrency/51-attack/.
+
+[6] “Average Transaction Fee (ETH).” BlockChair. Accessed October 18, 2020. https://blockchair.com/ethereum/charts/average-transaction-fee-eth
 
 
 
