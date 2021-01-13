@@ -52,12 +52,15 @@ There are multiple parts of this document. First part will provide an overall de
 ## 2.1 Product Perspective
   The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.).
 
+![Product Perspective Flow Diagram](https://github.com/CharlesZhang99/community-currency-reframery/blob/master/ProductPerspective.JPG)
 
 ## 2.2 Product Functions
 - Login: The user will need to authenticate themselves via the login system that will be created by the frontend team to enter into their account.
 - View current assets: Once logged in, the user can see their account information such as their current funds.
 - View history: The user can also see the history of the transaction completed.
-- Transfer funds: The user will be able to send or receive funds from other customers who also use the application. 
+- Transfer funds: The user will be able to send or receive funds from other customers who also use the application.
+
+![Product Functions Flow Diagram](https://github.com/CharlesZhang99/community-currency-reframery/blob/master/ProductFunctions.JPG) 
 
 ##  2.3 Product Constraints
 - Interface: Ensuring API connects with front-end as front-end is will be handled by separate team
