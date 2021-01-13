@@ -1,0 +1,133 @@
+# **1. Anticipated Changes**
+## A) Data Representation
+###  Type of User Information 
+- may vary based on how much intel client wants to store.
+###  API for Frontend to Backend 
+– type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa
+## B) Behavior
+###  Transaction: 
+- Users will have the ability to make transactions between accounts and view previous history. Expansion of what users can also do will be included as the client proposes other ideas.
+###  Transfer DANC Coin 
+– bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second.
+## C) Hardware Specifics
+###  None 
+- our software will be completely online.
+## D) Configuration
+###  Currency Operations 
+– currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc.
+###  Fault avoidance 
+– currently practicing standard programming practices such as peer reviews to avoid bugs in codebase. Anticipated changes seen here with more interaction with clients and their backend team to further prevent bugs and smoothen the system.
+## E) Security Requirements
+###  User login Authentication & Authorization 
+– will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session.
+###  51% Ethereum Network Attack 
+– prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
+
+# **2. Unlikely Changes**
+## A) Data Representation
+### Type of Currency: 
+- will remain virtual and based on specific local community’s value.
+## B) Behavior
+### Log in Method 
+- will remain the same with users inputting email and password.
+## C) Hardware Specifics
+###  Client accessibility 
+– will use either mobile phones or desktop to access apps. No physical bank will exist.
+## D) Configuration
+###  Use of Ethereum 
+– no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
+###  PostgreSQL database 
+– user information currently stored in a PostgreSQL database, no anticipated changes for storing this information in another format.
+###  Scalability 
+– backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing.
+###  Frontend to Backend API Connection
+– connection between frontend and backend will have no changes as one depends on the other to show use information and process that user information.
+### Backend to Ethereum Connection 
+– no changes will be made here as connection is required to complete transactions.
+## E) Security Requirements
+###  PostgreSQL database protection 
+– will be prevented via ORM, this will help ensure that the web app risk will be mitigated.
+### Backend database 
+– will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+
+# 3. Concepts
+## A) Blockchain Concepts and Issues
+###  Block confirmation concept
+- Run-time: The Ethereum blockchain uses the concept of blocks of transactions.
+Transactions placed in blocks are not considered “confirmed transactions” until
+many blocks later to reduce the risk of double spending. This is an inherent risk
+because of the decentralized nature of blockchains.
+- Transaction time issue: Design-time: Users should see a transaction go through right away on the
+frontend while the blockchain end processes the transaction. This is not a simple
+design problem to solve however because transactions may not always go
+through on the blockchain side. Many things can cause this such as double
+spending and network congestion. Transactions would need to be resent if it fails
+to process. We will need to come up with a unique solution to solve this problem.
+## B) Security Concepts
+### Authorization, Login to system
+- Design-time: process in place for when a user is prompted to log in to application
+(username: email address, and password).
+- Run-time: ensuring each login is validated on its own and not on previous history
+of logins. Ex. a user is required to provide credentials for every instance of their
+access to the application.
+### User database
+- Design-time: ensuring user data is captured and stored in a safe environment
+where only those authorized to access can. Other users should not be able to
+see another user’s information.
+### Ethereum Smart Contract
+- Design-time: proprietary codebase that allows the application designed to be
+unique. In order to ensure the algorithms are encapsulated, security measures
+will be required as this will not be open-source.
+## C) REST API Concept
+### Run-time
+-A way to facilitate communication between the frontend and backend
+application.
+## D) Database Concept
+### Design-time
+- Store user information with the appropriate db schema
+## E) Cloud Hosting
+### Design-time
+- Host our backend service and db on a cloud platform (AWS)
+
+# 4. Module Secrets
+# 5. Model Interface
+
+# 6. SRS Changes
+### 1) Product Perspective 
+- added functionality to backend
+### 2) Product Functions 
+- added user feature, view history
+### 3) Apportioning of Requirements 
+- added further user database information
+### 4) External Interfaces 
+- added Data needed and data returned
+### 5) Functional 
+- Separated login and registration features
+### 6) Performance 
+- Removed contingency plan as we have not done sufficient research on
+the best way of handling the issue.
+### 7) Added Validation as a software interface
+
+# 7. Communication Model Diagram
+
+# 8. Algorithms
+## Top 10 transactions
+- We could store the top 10 transactions for each user in a cache on the server, to return to
+the front end team, to show to the users, instead to requiring the data on every page load,
+therefore decreasing database reads. When the webpage is refreshed, the database should not
+be queried for the user to pull the top 10 transactions again. Eventually, when a user has
+thousands or tens of thousands of transactions, it would cause significant strain to our server,
+especially if we have many concurrent users. To ensure the cache is valid, on every transaction
+for a particular user we maintain a minimum heap and use the heap to verify whether a
+transaction amount is greater than the top of the heap. If so, we pop the minimum and add it to
+the heap. This ensures much fewer database reads to our backend server.
+## Bundling transactions
+- When sending out transactions to the Ethereum network, instead of sending out each
+individual transaction, we can bundle transactions together choose the output address with its
+values. This would save us considerable amount on fees, while not impacting user time
+significantly. This will be done only if we receive multiple transactions per second, as otherwise
+users will need to wait significant amounts of time otherwise.
+## Unauthorized access detection
+- When a user logs into / tries to send a transaction with an IP that is different, they will have
+to verify their identity by clicking a link in their email / entering a 2FA code. This would help deter
+unauthorized access to people's accounts.
