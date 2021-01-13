@@ -147,6 +147,54 @@ Client accessibility – will use either mobile phones or desktop to access apps
 - Code:
 > NA
 
+### 3.1.3 Software interfaces 
+|ID| Name| Purpose| Interface|
+|-----|-----|-----|-----|
+|3.1.3-1|Ethereum smart contract| Digital currency (DANC coin) transactions on a blockchain| The backend will interact with the blockchain smart contract using web3.py. Data will be exchanged  in JSON-RPC format. Input: token wallet address of sender, token wallet of receiver, transfer amount Output: wallet balance |
+|3.1.3-2|PostgreSQL|Store user information| The backend will interact with the database through the ORM using CRUD operations. Input: user information, wallet information Output: user information, wallet information |
+
+- Design:
+> Data Representation: 
+Type of Currency: will remain virtual and based on specific local community’s value. 
+
+> Configuration:
+Use of Ethereum – no changes here as the entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose. 
+PostgreSQL database – user information currently stored in a PostgreSQL database, no anticipated changes for storing this information in another format. 
+Frontend to Backend API Connection– connection between frontend and backend will have no changes as one depends on the other to show user information and process that user information. 
+Backend to Ethereum Connection – no changes will be made here as connection is required to complete transactions. 
+- Code:
+
+
+## 3.2 Functional 
+|ID| Feature| Functionality| Description|
+|----|----|----|----|
+|3.2-1|Login|Login to a user account| Authenticate and authorize users to access their user specific information.|
+|3.2-2|Registration|Create a new user account| Creation of new user account. Sends confirmation to user |
+|3.2-3|User information| Users can view and update user information.| Users need to be able to view and update personal information. |
+|3.2-4|Transaction|Users can transfer digital currency to another user.| Users need to be able to transfer their digital currency to another user of the app.|
+|3.2-5|Verification|Verify if data provided by the user is valid or not.| Verifies if data provided is valid or not valid. Returns error codes if it is not valid, in line with the HTTP specification.|
+- Design:
+> Data Representation
+Type of User Information - may vary based on how much intel client wants to store. 
+API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
+
+> Behavior: 
+Transaction: users will have the ability to make transactions between accounts and view previous history. Expansion of what users can also do will be included as the client proposes other ideas. 
+
+> Configuration:
+Currency Operations – currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc. 
+
+- Code:
+
+## 3.3
+### 3.3.1 Performance
+
+
+
+
+
+
+
 
 
 
