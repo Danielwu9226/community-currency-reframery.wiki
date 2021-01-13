@@ -132,26 +132,14 @@ Back-end team that is developing the Ethereum blockchain application, user datab
 ## 3.1 External Interfaces 
 ### 3.1.1 User interfaces (“API that you will offer to the UI”)
 |ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| 
+|---|---|---|---|
 |3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| 
-|3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |
-|3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|
-- Design:
- > Data Representation:
-Type of User Information - may vary based on how much intel client wants to store. 
-
- > Behavior: 
-Log in Method - will remain the same with users inputting email and password. 
-
-- Code:
+|3.1.1-2|User Information| Get, Post, Put, Delete| Gives users the ability to create an account, view account information, update account information, and delete accounts. |
+|3.1.1-3|Currency operations| Get, Post| Gives users the ability to make a transaction and view previous transactions.|
 
 ### 3.1.2 Hardware interfaces 
 
-- Design:
-> Hardware Specifics: 
-Client accessibility – will use either mobile phones or desktop to access apps. No physical bank will exist. 
-
-- Code:
-> NA
+N/A
 
 ### 3.1.3 Software interfaces 
 |ID| Name| Purpose| Interface|
@@ -159,52 +147,21 @@ Client accessibility – will use either mobile phones or desktop to access apps
 |3.1.3-1|Ethereum smart contract| Digital currency (DANC coin) transactions on a blockchain| The backend will interact with the blockchain smart contract using web3.py. Data will be exchanged  in JSON-RPC format. Input: token wallet address of sender, token wallet of receiver, transfer amount Output: wallet balance |
 |3.1.3-2|PostgreSQL|Store user information| The backend will interact with the database through the ORM using CRUD operations. Input: user information, wallet information Output: user information, wallet information |
 
-- Design:
-> Data Representation: 
-Type of Currency: will remain virtual and based on specific local community’s value. 
-
-> Configuration:
-Use of Ethereum – no changes here as the entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose. 
-PostgreSQL database – user information currently stored in a PostgreSQL database, no anticipated changes for storing this information in another format. 
-Frontend to Backend API Connection– connection between frontend and backend will have no changes as one depends on the other to show user information and process that user information. 
-Backend to Ethereum Connection – no changes will be made here as connection is required to complete transactions. 
-- Code:
-
-
 ## 3.2 Functional 
 |ID| Feature| Functionality| Description|
 |----|----|----|----|
-|3.2-1|Login|Login to a user account| Authenticate and authorize users to access their user specific information.|
-|3.2-2|Registration|Create a new user account| Creation of new user account. Sends confirmation to user |
-|3.2-3|User information| Users can view and update user information.| Users need to be able to view and update personal information. |
-|3.2-4|Transaction|Users can transfer digital currency to another user.| Users need to be able to transfer their digital currency to another user of the app.|
-|3.2-5|Verification|Verify if data provided by the user is valid or not.| Verifies if data provided is valid or not valid. Returns error codes if it is not valid, in line with the HTTP specification.|
-- Design:
-> Data Representation
-Type of User Information - may vary based on how much intel client wants to store. 
-API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
-
-> Behavior: 
-Transaction: users will have the ability to make transactions between accounts and view previous history. Expansion of what users can also do will be included as the client proposes other ideas. 
-
-> Configuration:
-Currency Operations – currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc. 
-
-- Code:
+|3.2-1|Login/Registration|Login/Create to a user account| Authenticate and authorize users to access their user specific information.|
+|3.2-2|User information| Users can view and update user information.| Users need to be able to view and update personal information. |
+|3.2-3|Transaction|Users can transfer digital currency to another user.| Users need to be able to transfer their digital currency to another user of the app.|
+|3.2-4|Verification|Verify if data provided by the user is valid or not.| Verifies if data provided is valid or not valid. Returns error codes if it is not valid, in line with the HTTP specification.|
 
 ## 3.3
 ### 3.3.1 Performance
 |ID| Topic| Speed and Latency Requirements| Description|
 |---|---|---|---|
-|3.3.1-1|Transfer DANC coin|P99.9 < 3 minute. Worst case 5 minutes. |The bottleneck of the transfer functional requirement is the Ethereum network. Transactions will be placed in a queue to be added to the next block on the ethereum network. A new block is mined every ~13 seconds[2]. However, if the network is congested (long queue), the transaction will have to wait to be added to a later block. To reduce the risk of double spending, users will need to wait for additional blocks (6 in this case[3]) to be added before the transaction is confirmed. Worst case scenario is when all other transactions are paying higher fees (gas) to be processed. The transaction will be queued indefinitely.|
+|3.3.1-1|Transfer DANC coin|P99.9 < 3 minute. Worst case 5 minutes. |The bottleneck of the transfer functional requirement is the Ethereum network. Transactions will be placed in a queue to be added to the next block on the ethereum network. A new block is mined every ~13 seconds[2]. However, if the network is congested (long queue), the transaction will have to wait to be added to a later block. To reduce the risk of double spending, users will need to wait for additional blocks (6 in this case[3]) to be added before the transaction is confirmed. Worst case scenario is when all other transactions are paying higher fees (gas) to be processed. The transaction will be queued indefinitely. The contingency plan is to update the transaction with a higher gas fee if queued for 5 minutes.|
 |3.3.1-2|Scalability|N/A| Scalability is not a concern since the backend will be hosted on AWS. AWS automatically handles all current scalability concerns with the app. Such as automatic load balancing and sharding.|
-- Design:
-> Behavior:
-Transfer DANC Coin – bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second. 
 
-> Configuration:
-Scalability – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing. 
-- Code:
 
 ### 3.3.2 Security 
 |ID| Topic| Prevention| Description|
@@ -213,20 +170,6 @@ Scalability – backend will be hosted on AWS, no changes seen here. AWS will be
 |3.3.2-2|SQL injection attack|ORM|SQL injection is one of the most common webapp risks. Using an ORM prevents this type of attack|
 |3.3.2-3|51% Ethereum network attack|Cost of mining power|A 51% attack on the ethereum network may lead to a double spending risk. [5] Double spending risk occurs when a malicious actor spends their DANC coin balance twice. It can be done when the attacker controls more than 50% of the total mining power on the network. However, this is highly unlikely due to the cost of obtaining over 50% the whole ethereum network mining power over a sustained period of time. |
 
-- Design:
-> User login Authentication & Authorization – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session. 
-
-> 51% Ethereum Network Attack – prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
-
-> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
-
-> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
-
-> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
-
-> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
-
-- Code:
 
 ### 3.3.3 Reliability
 P99.9 reliability needs to be maintained due to the sensitive subject of transferring digital currency. The team will take the following steps to ensure high reliability.
@@ -236,17 +179,11 @@ P99.9 reliability needs to be maintained due to the sensitive subject of transfe
 |3.3.3-1|Fault avoidance| Standardized programming practices such as peer reviews will be practiced to avoid bugs making its way into the codebase.|
 |3.3.3-2|Fault detection| Standardized testing when committing code to the codebase.|
 
-- Design:
-> Configuration:
-Fault avoidance – currently practicing standard programming practices such as peer reviews to avoid bugs in codebase. Anticipated changes seen here with more interaction with clients and their backend team to further prevent bugs and smoothen the system. 
-
-- Code:
 
 ### 3.3.4 Availability
 P99.9 < 5 minute transaction availability needs to be maintained. Users will be using the service at all hours of the day so downtime needs to be at a minimum. AWS handles most of the availability concerns such as data duplication. However, relying on the Ethereum network poses an unpreventable availability risk. Due to this, transaction history will be backed up and archived on a regular schedule.
 
-- Design:
-- Code:
+
 
 ## 3.4 Compliance
 - Need to register as Money Service Businesses (MSB).
