@@ -188,6 +188,39 @@ Currency Operations – currently include having the ability to make a transacti
 
 ## 3.3
 ### 3.3.1 Performance
+|ID| Topic| Speed and Latency Requirements| Description|
+|---|---|---|---|
+|3.3.1-1|Transfer DANC coin|P99.9 < 3 minute. Worst case 5 minutes. |The bottleneck of the transfer functional requirement is the Ethereum network. Transactions will be placed in a queue to be added to the next block on the ethereum network. A new block is mined every ~13 seconds[2]. However, if the network is congested (long queue), the transaction will have to wait to be added to a later block. To reduce the risk of double spending, users will need to wait for additional blocks (6 in this case[3]) to be added before the transaction is confirmed. Worst case scenario is when all other transactions are paying higher fees (gas) to be processed. The transaction will be queued indefinitely.|
+|3.3.1-2|Scalability|N/A| Scalability is not a concern since the backend will be hosted on AWS. AWS automatically handles all current scalability concerns with the app. Such as automatic load balancing and sharding.|
+- Design:
+> Behavior:
+Transfer DANC Coin – bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second. 
+
+> Configuration:
+Scalability – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing. 
+- Code:
+
+### 3.3.2 Security 
+|ID| Topic| Prevention| Description|
+|---|---|---|---|
+|3.3.2-1|User login Authentication & Authorization|JWT (JSON web tokens) |Users login to their account using an email and password.Users must be logged in to make account information changes and send transactions. JWT allows users to enter email and password |
+|3.3.2-2|SQL injection attack|ORM|SQL injection is one of the most common webapp risks. Using an ORM prevents this type of attack|
+|3.3.2-3|51% Ethereum network attack|Cost of mining power|A 51% attack on the ethereum network may lead to a double spending risk. [5] Double spending risk occurs when a malicious actor spends their DANC coin balance twice. It can be done when the attacker controls more than 50% of the total mining power on the network. However, this is highly unlikely due to the cost of obtaining over 50% the whole ethereum network mining power over a sustained period of time. |
+
+- Design:
+> User login Authentication & Authorization – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session. 
+
+> 51% Ethereum Network Attack – prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
+
+> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
+
+> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+
+> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
+
+> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+
+- Code:
 
 
 
