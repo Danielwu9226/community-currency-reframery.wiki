@@ -45,6 +45,115 @@ The following definitions will be assumed throughout the rest of the document.
 |UI|User interface|
 |URL|Uniform Resource Locator|
 
+## 1.4 Overview 
+There are multiple parts of this document. First part will provide an overall description of the system-to-be, it will begin with the methodologies used, as well as any programming library collection, frameworks, API, and the necessary technical and cloud tooling for the system to operate correctly. The product’s assumptions, characteristics, constraints, dependencies, functions will be examined. The second part of the document will specify the requirements for the system-to-be. Document both functional and non-functional requirements required of the system. 
+
+## 2.1 Product Perspective
+  The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.).
+
+## 2.2 Product Functions
+- Login: The user will need to authenticate themselves via the login system that will be created by the frontend team to enter into their account.
+- View current assets: Once logged in, the user can see their account information such as their current funds.
+- View history: The user can also see the history of the transaction completed.
+- Transfer funds: The user will be able to send or receive funds from other customers who also use the application. 
+
+##  2.3 Product Constraints
+- Interface: Ensuring API connects with front-end as front-end is will be handled by separate team
+- Client: Any requirements that Professor Benson and his team must be met. Currently, we are mandated to have the backend be based on blockchain model and a functioning API that connects to UI
+- Environment: It must function on mobile devices for customers to use.
+- Standards Compliance: These were issued by the software teams of their corresponding software:
+      - ETH standards compliance
+      - PostgreSQL standards compliance
+      - AWS standards compliance
+- Schedule: The final deadline for this course is April 5, 2021, hence it must be completed within 6 months with no extensions as mandated by Professor Carette.
+- Budget: Client has the finances to fund the project for the next 2 years. However, given this project will be conducted under the course, there are no monetary constraints for this program.
+
+## 2.4 User Characteristics
+There will be two types of user classifications for this application, administrator, and customer.
+ - Admin: This group will consist of the developers, the client, and the support team. They will be given top access to modify and support the application.
+Top security privileges will be provided.
+Root access privileges will be given.
+- Customers: This group will be composed of all the actual users of the application. All customers will be given same level access and no individual will be given special accounts.  
+Basic application access will be provided.
+ This group will be using the application the most often.
+ Regardless of education level or experience, all customers will be treated equally and given the same privileges.
+
+
+
+##  2.5 Assumptions and Dependencies
+- Hardware: The customers must have functioning mobile devices to use this application, and capable of running a web browser.
+- Software: These are the programs planned on being used to create the backend:
+ PostgreSQL: Will be used to create the database to hold the customer user information
+ ETH platform: Will be used to create the virtual currency.
+OS: Linux
+Libraries: Solidity, Flask, web3.py
+Integrated Commercial Components: Azure/AWS
+- Backend to Frontend communication:
+There is a separate team working on the frontend hence the API created will need to function seamlessly with UI.
+Will need to ensure that periodic meetings are held to validate the information being passed back and forth between frontend and backend
+
+## 2.6 Apportioning of Requirements
+
+|Function| Software Element| Explanation|
+|------|------|------|
+|Login| API, PostgreSQL database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
+|Viewing Profile| PostgreSQL database, AWS| Customer database will hold information on users such as name, phone number, assets, email address, password, home address|
+|Transfer Funds| Ethereum| Will be the foundation of where blockchain will sit and allow for transfer of currency to occur from customer to customer.|
+
+##  2.7 Stakeholders
+- Clients:
+Dr. Ana Cristina O. Siqueira, Cotsakos College of Business
+Will be overseeing the overall project and will provide guidance for the application. Any requirements that she provides must be accommodated.
+Dr. Benson Honig, Teresa Cascioli Chair in Entrepreneurial Leadership
+Will be overseeing the overall project and will provide guidance for the application. Any requirements that he provides must be accommodated.
+- Customers:
+This project is being developed for the users of the application. See user section for further details.
+- Other Stakeholders:
+Aquafina
+Front-end team that is developing the UI for the application.
+Dr. Jacques Carette, McMaster University
+Professor for the Computer Science capstone course. Dr. Carette approves of the project milestones and final grades.
+Academic Integrity Officer, McMaster University
+Monitors academic work at McMaster University to ensure that the work produced is original and has not been copied from other sources. If the officer deems the work to be academically dishonest, then the project will be halted
+- The Users:
+Users will be selected from the Hamilton region to utilize the application. The group selected will be used for testing the application to get a better idea of the popularity in terms of user demand, functionality in terms of how resourceful the application will be, and the overall composite of the application.
+- Maintenance Users and Service Technicians:
+There is no maintenance or support currently for the application as it is in the development phase. The application will be turned over to the client after it is demonstrated to the stakeholders in April, where the clients will determine the course of action required for further support. 
+- Backend Development Team:
+BlockChainBoyz:
+Back-end team that is developing the Ethereum blockchain application, user database, transaction logs, etc.
+
+## 3.1 External Interfaces 
+### 3.1.1 User interfaces (“API that you will offer to the UI”)
+|ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
+|3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| Data needed: Email, Password Data returned: JWT |
+|3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
+|3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
+- Design:
+ > Data Representation:
+Type of User Information - may vary based on how much intel client wants to store. 
+
+ > Behavior: 
+Log in Method - will remain the same with users inputting email and password. 
+
+- Code:
+
+### 3.1.2 Hardware interfaces 
+
+- Design:
+> Hardware Specifics: 
+Client accessibility – will use either mobile phones or desktop to access apps. No physical bank will exist. 
+
+- Code:
+> NA
+
+
+
+
+
+
+
+
 
 
 
