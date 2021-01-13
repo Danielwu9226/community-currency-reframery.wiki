@@ -102,7 +102,7 @@ Will need to ensure that periodic meetings are held to validate the information 
 |Function| Software Element| Explanation|
 |------|------|------|
 |Login| API, PostgreSQL database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
-|Viewing Profile| PostgreSQL database, AWS| Customer database will hold information on users such as name, phone number, assets, email address, password, home address|
+|Viewing Profile| PostgreSQL database, AWS| Customer database will hold information on users such as name, phone number|
 |Transfer Funds| Ethereum| Will be the foundation of where blockchain will sit and allow for transfer of currency to occur from customer to customer.|
 
 ##  2.7 Stakeholders
@@ -131,10 +131,10 @@ Back-end team that is developing the Ethereum blockchain application, user datab
 # 3
 ## 3.1 External Interfaces 
 ### 3.1.1 User interfaces (“API that you will offer to the UI”)
-|ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
-|3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| Data needed: Email, Password Data returned: JWT |
-|3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
-|3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
+|ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| 
+|3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| 
+|3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |
+|3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|
 - Design:
  > Data Representation:
 Type of User Information - may vary based on how much intel client wants to store. 
