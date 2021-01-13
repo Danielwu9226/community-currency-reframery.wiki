@@ -185,6 +185,7 @@ the best way of handling the issue.
 ### 7) Added Validation as a software interface
 
 # 7. Communication Model Diagram
+![Workflow Diagram](https://github.com/CharlesZhang99/community-currency-reframery/blob/master/Workflow.JPG)
 
 # 8. Algorithms
 ## Top 10 transactions
