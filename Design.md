@@ -109,9 +109,64 @@ application.
 | Validation   | Http code to return to frontend team |
 | Validation    | Message to show to frontend team |
 
-
-
 # 5. Model Interface
+## User database
+| Table Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+|Users  |Stores user email, password (hashed + salted) name, phone number, address. | N/A, SQL queries will be run. | N/A, SQL queries will be run.|
+|Transactions  | Stores each transaction, and whether it has been confirmed or not. | N/A, SQL queries will be run.  | N/A, SQL queries will be run. |
+|Wallets   | Stores wallet addresses. | N/A, SQL queries will be run.  | N/A, SQL queries will be run. |
+|Settings   | Stores settings set for the user. | N/A, SQL queries will be run.  | N/A, SQL queries will be run. |
+
+## Ethereum Smart Contract Module
+| Method Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+| transfer_between_wallets | Transfers DANC tokens between two wallets. | 2 wallet addresses |Boolean, true if created, false if not created |
+| verify_wallet_address | Verify wallet address  | A single wallet address |Boolean, true if created, false if not created |
+|create_token|Creates tokens (ran only once on token creation)| Parameter for number of tokens to create |Boolean, true if created, false if not created|
+| burn_token  | Destroys tokens (in case of a ETH cryptocurrency fork, or attack on DANC token) | Parameter for number of tokens to burn |Boolean, true if created, false if not created |
+
+## Blockchain to Backend Communication Module
+| Method Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+| add_tx | Adds a tx from the blockchain to the database.| A transaction as a parameter| Boolean, true if added, false if not added |
+| send_tx  | Sends an amount and an address, and the blockchain sends out DANC tokens for that amount to an address.| Amount and address | Boolean, true if sent, false if not sent |
+| is_valid_tx | Checks to see if a transaction is valid. | A transaction as a parameter| Boolean, true if valid address, false if not valid |
+| is_confirmed_tx  | Checks to see if a transaction is confirmed | A transaction as a parameter| Boolean, true if confirmed, false if not confirmed |
+
+## Frontend to Backend Communication Module
+| Method Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+| get_user_balance| Gets the user’s balance.|User ID | Returns the user’s balance |
+| get_top_10_tx | Gets the users top 10 transactions |User ID | Returns the top 10 highest transactions by value |
+| get_recent_tx | Gets the users top 10 transactions |User ID | Returns the 10 recent transactions by time |
+| login | Login |None  | JWT, user ID |
+| register | Register |None  | JWT, user ID |
+|forgot_password |Forgot Password |Email |None|
+| handle_oauth | Handle OAuth  |Oauth Provider  | JWT, user ID |
+|send_transaction   |Send Transaction |2 wallet addresses  |Boolean, true if created, false if not created|
+|verify_wallet_address  |Verify wallet address |A single wallet address |Boolean, true if valid address, false if not valid|
+| create_new_wallet_address| Create a new wallet address for a user |User ID   | Boolean, true if address created, false if not created |
+| update_settings  | Updates user settings   |User ID, list of settings updated  | JBoolean, true if all updated, false if any not updated |
+| get_settings  | Gets user settings  |User ID   | List of settings|
+
+## Validation Module
+| Method Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+| generic_validation| A generic validation function that returns a message and an HTTP code. | Message, HTTP error code, error| Boolean, HTTP Code for valid / invalid |
+| handle_validation| Runs a list of validators passed in and verifies that all validations are valid.| Lambda function, data | Boolean, HTTP Code for valid / invalid |
+| return_list_of_validators | Returns a list of validators used.| None  | Returns list of validators|
+
+
+## Blockchain API library Module
+| Method Name| Purpose| Inputs | Outputs|
+| ------| -----| ----- | ------|
+| web3.eth.subscribe | Subscribe to events from DANC smart contract events | Type, smart contract address, event, callback function | Error, result|
+| web3.eth.Contract| Interact with DANC smart contract | Smart contract address | None |
+| [contract name].[smart contract method name].call| Calls a method of the DANC smart contract |Smart contract method parameters, gas amount, callback function | None|
+| [contract name].[method name].estimateGas | Gives estimate GAS of method execution | Smart contract method parameters | Gas amount |
+| web3.eth.accounts.create| Generate eth account| Random string  | object: Address, privateKey, signTrasnaction, sign, encrypt |
+| web3.eth.accounts.private KeyToAccount | Generate eth account from a private key | privateKey  | object: Address, privateKey, signTrasnaction, sign, encrypt|
 
 # 6. SRS Changes
 ### 1) Product Perspective 
