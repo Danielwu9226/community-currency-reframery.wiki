@@ -52,6 +52,7 @@ There are multiple parts of this document. First part will provide an overall de
 ## 2.1 Product Perspective
   The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.).
 
+
 ## 2.2 Product Functions
 - Login: The user will need to authenticate themselves via the login system that will be created by the frontend team to enter into their account.
 - View current assets: Once logged in, the user can see their account information such as their current funds.
