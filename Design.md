@@ -90,6 +90,27 @@ application.
 - Host our backend service and db on a cloud platform (AWS)
 
 # 4. Module Secrets
+| Module  | Secrets |
+| ------------- | ------------- |
+| Ethereum API library   | Communication protocol between blockchain and backend  |
+| Ethereum API library   | Ethereum blockchain: node to node interaction |
+| Ethereum API library   | Ethereum blockchain: miner (worker) interaction  |
+| Ethereum API library   | Transaction queuing  |
+| Ethereum smart contract  | Method of transaction between wallets |
+| Ethereum smart contract   | Method of token generation  |
+| Ethereum smart contract   | Burning tokens |
+| User database    | Row ordering |
+| User database    | Data schema |
+| User database    | Keys |
+| User database    | Indices |
+| API for bridge between frontend and backend    | Http protocol |
+| API for bridge between db and blockchain     | Http protocol |
+| Validation   | Method of validation (anonymous function to make validation generic)|
+| Validation   | Http code to return to frontend team |
+| Validation    | Message to show to frontend team |
+
+
+
 # 5. Model Interface
 
 # 6. SRS Changes
