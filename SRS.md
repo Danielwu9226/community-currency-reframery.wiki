@@ -135,12 +135,16 @@ Back-end team that is developing the Ethereum blockchain application, user datab
 |3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| Data needed: Email, Password Data returned: JWT |
 |3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
 |3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
+
 - Design:
  > Data Representation:
-Type of User Information - may vary based on how much intel client wants to store. 
+Type of User Information - may vary based on how much intel client wants to store.
+Link: [Type of User Information](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#type-of-user-information) 
 
  > Behavior: 
 Log in Method - will remain the same with users inputting email and password. 
+Link: [Log In Method](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#log-in-method)
+
 
 - Code:
 
@@ -149,7 +153,7 @@ Log in Method - will remain the same with users inputting email and password.
 - Design:
 > Hardware Specifics: 
 Client accessibility – will use either mobile phones or desktop to access apps. No physical bank will exist. 
-
+Link: [Client Accessibility](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#client-accessibility)
 - Code:
 > NA
 
@@ -161,13 +165,16 @@ Client accessibility – will use either mobile phones or desktop to access apps
 
 - Design:
 > Data Representation: 
-Type of Currency: will remain virtual and based on specific local community’s value. 
+Type of Currency: will remain virtual and based on specific local community’s value.
+Link:[Type of Currency](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#type-of-currency)
 
 > Configuration:
 Use of Ethereum – no changes here as the entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose. 
 PostgreSQL database – user information currently stored in a PostgreSQL database, no anticipated changes for storing this information in another format. 
 Frontend to Backend API Connection– connection between frontend and backend will have no changes as one depends on the other to show user information and process that user information. 
 Backend to Ethereum Connection – no changes will be made here as connection is required to complete transactions. 
+Link:[Use of Etheruem](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#use-of-ethereum)
+
 - Code:
 
 
@@ -183,12 +190,15 @@ Backend to Ethereum Connection – no changes will be made here as connection is
 > Data Representation
 Type of User Information - may vary based on how much intel client wants to store. 
 API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
+Link:[Type/API](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#type-of-user-information)
 
 > Behavior: 
 Transaction: users will have the ability to make transactions between accounts and view previous history. Expansion of what users can also do will be included as the client proposes other ideas. 
+Link:[Transaction](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#transaction)
 
 > Configuration:
 Currency Operations – currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc. 
+Link:[Currency Operations](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#currency-operations)
 
 - Code:
 
@@ -201,9 +211,12 @@ Currency Operations – currently include having the ability to make a transacti
 - Design:
 > Behavior:
 Transfer DANC Coin – bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second. 
+Link:[Transfer DANC Coin](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#transfer-danc-coin)
 
 > Configuration:
 Scalability – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing. 
+Link:[Scalability](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#scalability)
+
 - Code:
 
 ### 3.3.2 Security 
@@ -215,16 +228,16 @@ Scalability – backend will be hosted on AWS, no changes seen here. AWS will be
 
 - Design:
 > User login Authentication & Authorization – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session. 
+Link:[User Login](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#user-login-authentication--authorization)
 
 > 51% Ethereum Network Attack – prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
+Link:[51%](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#51-ethereum-network-attack)
 
 > PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
+Link:[Postgres](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#postgresql-database-protection)
 
 > Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
-
-> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
-
-> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+Link: [Backend](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#backend-database)
 
 - Code:
 
@@ -239,14 +252,13 @@ P99.9 reliability needs to be maintained due to the sensitive subject of transfe
 - Design:
 > Configuration:
 Fault avoidance – currently practicing standard programming practices such as peer reviews to avoid bugs in codebase. Anticipated changes seen here with more interaction with clients and their backend team to further prevent bugs and smoothen the system. 
+Link:[Fault Avoidance](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#fault-avoidance)
 
 - Code:
 
 ### 3.3.4 Availability
 P99.9 < 5 minute transaction availability needs to be maintained. Users will be using the service at all hours of the day so downtime needs to be at a minimum. AWS handles most of the availability concerns such as data duplication. However, relying on the Ethereum network poses an unpreventable availability risk. Due to this, transaction history will be backed up and archived on a regular schedule.
 
-- Design:
-- Code:
 
 ## 3.4 Compliance
 - Need to register as Money Service Businesses (MSB).
