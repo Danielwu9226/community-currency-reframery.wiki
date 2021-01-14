@@ -101,8 +101,8 @@ Will need to ensure that periodic meetings are held to validate the information 
 
 |Function| Software Element| Explanation|
 |------|------|------|
-|Login| API, PostgreSQL database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
-|Viewing Profile| PostgreSQL database, AWS| Customer database will hold information on users such as name, phone number, assets, email address, password, home address|
+|Login| API, SQLite3 database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
+|Viewing Profile| SQLite3 database, AWS| Customer database will hold information on users such as name, phone number, assets, email address, password, home address, birthday, address, user_image, |
 |Transfer Funds| Ethereum| Will be the foundation of where blockchain will sit and allow for transfer of currency to occur from customer to customer.|
 
 ##  2.7 Stakeholders
