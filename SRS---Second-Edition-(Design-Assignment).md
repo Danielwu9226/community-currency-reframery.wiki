@@ -88,7 +88,7 @@ Basic application access will be provided.
 ##  2.5 Assumptions and Dependencies
 - Hardware: The customers must have functioning mobile devices to use this application, and capable of running a web browser.
 - Software: These are the programs planned on being used to create the backend:
- PostgreSQL: Will be used to create the database to hold the customer user information
+ SQLite3: Will be used to create the database to hold the customer user information
  ETH platform: Will be used to create the virtual currency.
 OS: Linux
 Libraries: Solidity, Flask, web3.py
