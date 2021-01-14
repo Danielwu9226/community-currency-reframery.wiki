@@ -147,7 +147,7 @@ Link: [Type of User Information](https://github.com/CharlesZhang99/community-cur
 Log in Method - will remain the same with users inputting email and password. 
 Link: [Log In Method](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#log-in-method)
 
-
+API Documentation: [API Documentation](https://github.com/CharlesZhang99/community-currency-reframery/wiki/API-DOCUMENTATION)
 - Code:
 
 ### 3.1.2 Hardware interfaces 
