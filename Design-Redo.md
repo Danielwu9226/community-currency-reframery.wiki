@@ -12,6 +12,7 @@ Link: [API](https://github.com/CharlesZhang99/community-currency-reframery/wiki/
 Link: [Transaction](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#32-functional)
 ###  Bottleneck of transferring DANC Coin 
 – bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second.
+Link: [Bottleneck](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#331-performance)
 ## C) Hardware Specifics
 ###  None 
 - our software will be completely online.
