@@ -25,6 +25,7 @@ Link: [Hardware](https://github.com/CharlesZhang99/community-currency-reframery/
 – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session.
 ###  51% Ethereum Network Attack 
 – prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
+Link: [Security](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#332-security)
 
 # **2. Unlikely Changes**
 ## A) Data Representation
