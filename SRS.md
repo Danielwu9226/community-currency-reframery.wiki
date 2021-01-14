@@ -131,7 +131,9 @@ Back-end team that is developing the Ethereum blockchain application, user datab
 # 3
 ## 3.1 External Interfaces 
 ### 3.1.1 User interfaces (“API that you will offer to the UI”)
-|ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
+|ID| App Function| Functionality 
+|-----|-----|-----|
+(REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
 |3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| Data needed: Email, Password Data returned: JWT |
 |3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
 |3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
@@ -160,7 +162,7 @@ Link: [Client Accessibility](https://github.com/CharlesZhang99/community-currenc
 ### 3.1.3 Software interfaces 
 |ID| Name| Purpose| Interface|
 |-----|-----|-----|-----|
-|3.1.3-1|Ethereum smart contract| Digital currency (DANC coin) transactions on a blockchain| The backend will interact with the blockchain smart contract using web3.py. Data will be exchanged  in JSON-RPC format. Input: token wallet address of sender, token wallet of receiver, transfer amount Output: wallet balance |
+|3.1.3-1|Ethereum smart contract| Digital currency (DANC coin) transactions on a blockchain| The backend will interact with the blockchain smart contract using web3.py. Data will be exchanged  in JSON-RPC format. Input: wallet address of sender, wallet key of sender, wallet address of receiver, transfer amount Output: transaction hash |
 |3.1.3-2|PostgreSQL|Store user information| The backend will interact with the database through the ORM using CRUD operations. Input: user information, wallet information Output: user information, wallet information |
 
 - Design:
@@ -175,8 +177,7 @@ Frontend to Backend API Connection– connection between frontend and backend wi
 Backend to Ethereum Connection – no changes will be made here as connection is required to complete transactions. 
 Link:[Use of Etheruem](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#use-of-ethereum)
 
-- Code: 
-
+#### 3.1.3-1 [Code](https://github.com/CharlesZhang99/community-currency-reframery/blob/4363c320e0c808595e95376d32a77bf8d3584dc5/backend/reframery/services/ethService.py) Explanation:
 #### Establishing connection with ETH network
 The backend interacts with the Ethereum network via an Ethereum node. The node we're using is provided by [infura](https://infura.io). When the connection is established, we query the network for the interface of our DANC contract. 
 ```python
