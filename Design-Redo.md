@@ -16,6 +16,7 @@ Link: [Bottleneck](https://github.com/CharlesZhang99/community-currency-reframer
 ## C) Hardware Specifics
 ###  None 
 - our software will be completely online.
+Link: [Hardware](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#312-hardware-interfaces)
 ## D) Configuration
 ###  Currency Operations 
 – Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc.
@@ -35,6 +36,7 @@ Link: [Bottleneck](https://github.com/CharlesZhang99/community-currency-reframer
 ## C) Hardware Specifics
 ###  None
 – will be completely online.
+Link: [Hardware](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#312-hardware-interfaces)
 ## D) Configuration
 ###  Use of Ethereum 
 – no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
