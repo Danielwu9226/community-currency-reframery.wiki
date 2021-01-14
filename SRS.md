@@ -263,7 +263,7 @@ Currency Operations – currently include having the ability to make a transacti
 Link:[Currency Operations](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#currency-operations)
 
 - Code:
-Login: 
+#### Login: 
 ```python
 def LoginView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
@@ -282,7 +282,7 @@ def LoginView(request):
     return JsonResponse({"blah": "blah"})
 ```
 
-Registration:
+#### Registration:
 ```python
 def RegisterView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
@@ -321,7 +321,7 @@ def RegisterView(request):
     })
 ```
 
-User Information:
+#### User Information:
 ```python
 def ForgotPasswordView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
@@ -341,9 +341,54 @@ def ForgotPasswordView(request):
     })
 ```
 
+#### Transaction
+The logic for the transaction functionality lives in 2 parts of the code base. The transaction view is responsible to receiving web requests and returns a json with the transaction id back to the frontend. It first checks for the existence of the users in the database. If both users exist, it gets the wallet information of the users from the database and calls the transfer function defined in the ethereumService. Finally the transaction hash is returned to the frontend.
 
+```python
+def TransferTokens(request):
+    """
+    :description: Transfer DANC tokens from sender wallet to receiver wallet
+    :param request: http post request. Body contains sender email, receiver email, and amount
+    :return: http response with transaction hash
+    """
+    # TODO: JWT TOKEN
 
+    # only allow POST request
+    if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
+        return handleInvalidRouteJson()
 
+    data = json.loads(request.body)
+    senderEmail = data['senderEmail']
+    receiverEmail = data['receiverEmail']
+    amount = data['amount']
+
+    # check if sender and receiver exists
+    if not checkIfUserExists(senderEmail):
+        return JsonResponse({
+            "message": "Sender does not exist",
+            "http_code": "404"
+        })
+    if not checkIfUserExists(receiverEmail):
+        return JsonResponse({
+            "message": "Receiver does not exist",
+            "http_code": "404"
+        })
+
+    sender = getUser(senderEmail)
+    sender_address = sender.wallet.address
+    sender_key = sender.wallet.private_key
+
+    receiver = getUser(receiverEmail)
+    receiver_address = receiver.wallet.address
+
+    # send transaction to ethereum network
+    tx_hash = transfer(sender_address, sender_key, receiver_address, amount)
+
+    return JsonResponse({
+        "message": f"{tx_hash.hex()}",
+        "http_code": "200"
+    })
+```
 ## 3.3
 ### 3.3.1 Performance
 |ID| Topic| Speed and Latency Requirements| Description|
