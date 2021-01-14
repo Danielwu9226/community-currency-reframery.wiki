@@ -56,8 +56,10 @@ Link: [Scalability](https://github.com/CharlesZhang99/community-currency-reframe
 ## E) Security Requirements
 ###  SQLite database protection 
 – will be prevented via ORM, this will help ensure that the web app risk will be mitigated.
+Link: [Security](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#332-security)
 ### Backend database 
 – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+Link: [AWS](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#352-distribution)
 
 # 3. Concepts
 ## A) Blockchain Concepts and Issues
