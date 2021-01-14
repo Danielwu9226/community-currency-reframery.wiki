@@ -35,7 +35,7 @@
 ###  Use of Ethereum 
 – no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
 ###  SQLite database 
-– user information currently stored in a SQLite database, no anticipated changes for storing this information in another format.
+– user information currently stored in a SQLite database as a prototype, will consider migrating to a more secure database, via Django can handle migrations and changes at a production level. 
 ###  Scalability 
 – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing.
 ###  Frontend to Backend API Connection
