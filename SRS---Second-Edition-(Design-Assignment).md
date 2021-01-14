@@ -132,9 +132,10 @@ Back-end team that is developing the Ethereum blockchain application, user datab
 ## 3.1 External Interfaces 
 ### 3.1.1 User interfaces (“API that you will offer to the UI”)
 |ID| App Function| Functionality (REST API offered to frond end)|Description/Rationale| Data Needed & Returned|
+|---|---|---|---|---|
 |3.1.1-1|Login|Post|Gives users the ability to login to their accounts.| Data needed: Email, Password Data returned: JWT |
-|3.1.1-2|User Information|Get, Post, Put, Delete|Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
-|3.1.1-3|Currency operations|Get, Post|Gives users the ability to make a transaction and view previous transactions.|Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
+|3.1.1-2|User Information| Get, Post, Put, Delete| Gives users the ability to create an account, view account information, update account information, and delete accounts. |Data needed: Email/Password/Phone number/Name/Address Data returned: Email/Password/Phone number/Name/Address |
+|3.1.1-3|Currency operations| Get, Post| Gives users the ability to make a transaction and view previous transactions.| Data needed: Receiver user email, DANC coin amount Data returned: DANC balance |
 
 
 ### 3.1.2 Hardware interfaces 
