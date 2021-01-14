@@ -31,9 +31,11 @@ Link: [Security](https://github.com/CharlesZhang99/community-currency-reframery/
 ## A) Data Representation
 ### Type of Currency: 
 - will remain virtual and based on specific local community’s value.
+Link: [Currency](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#311-user-interfaces-api-that-you-will-offer-to-the-ui)
 ## B) Behavior
 ### Log in Method 
 - will remain the same with users inputting email and password.
+Link: [Log In Method](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#311-user-interfaces-api-that-you-will-offer-to-the-ui)
 ## C) Hardware Specifics
 ###  None
 – will be completely online.
