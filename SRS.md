@@ -487,6 +487,50 @@ def DeleteItemView(request):
     })
 ```
 
+Helper functions for validation:
+```python
+def checkInvalidRoutes(method, route_list):
+    return method in route_list
+
+
+def handleInvalidRouteJson():
+    return JsonResponse({
+        "message": "Invalid Route",
+        "http_code": "401 Unauthorized"
+    })
+
+
+def authFailedJson():
+    return JsonResponse({
+        "message": "Authentication Failed",
+        "http_code": "401 Unauthorized",
+    })
+
+
+def verificationFailedJson():
+    return JsonResponse({
+        "message": "Invalid Verification Code.",
+        "http_code": "401 Unauthorized"
+    })
+
+
+def checkIfUserExists(email):
+    return len(CustomUser.objects.filter(email=email)) == 1
+
+
+def getUser(email):
+    return CustomUser.objects.filter(email=email)[0]
+
+
+def isInvalidVerificationCode(verification_code):
+    return len(CustomUser.objects.filter(validate_code=verification_code)) != 1
+
+
+def getUserFromVerificationCode(verification_code):
+    return CustomUser.objects.filter(validate_code=verification_code)[0]
+
+```
+
 #### Transaction
 The logic for the transaction functionality lives in 2 parts of the code base. The transaction view is responsible to receiving web requests and returns a json with the transaction id back to the frontend. It first checks for the existence of the users in the database. If both users exist, it gets the wallet information of the users from the database and calls the transfer function defined in the ethereumService. Finally the transaction hash is returned to the frontend.
 
