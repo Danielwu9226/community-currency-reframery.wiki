@@ -543,6 +543,3 @@ Manual and automated testing will both be conducted. Two types of automated test
 
 
 
-
-
-
