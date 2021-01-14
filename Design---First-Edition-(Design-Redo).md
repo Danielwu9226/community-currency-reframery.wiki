@@ -171,17 +171,29 @@ application.
 # 6. SRS Changes
 ### 1) Product Perspective 
 - added functionality to backend
+- Before Revision: [Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#21-product-perspective)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#21-product-perspective)
 ### 2) Product Functions 
 - added user feature, view history
+- Before Revision:[Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#22-product-functions)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#22-product-functions)
 ### 3) Apportioning of Requirements 
 - added further user database information
+- Before Revision:[Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#26-apportioning-of-requirements)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#26-apportioning-of-requirements)
 ### 4) External Interfaces 
 - added Data needed and data returned
+- Before Revision:[Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#311-user-interfaces-api-that-you-will-offer-to-the-ui)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#311-user-interfaces-api-that-you-will-offer-to-the-ui)
 ### 5) Functional 
 - Separated login and registration features
+- Before Revision:[Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#32-functional)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#32-functional)
 ### 6) Performance 
 - Removed contingency plan as we have not done sufficient research on
 the best way of handling the issue.
+- Before Revision:[Before](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---First-Edition-(Original-SRS-Assignment)#331-performance)
+- After Revision: [After](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#331-performance)
 ### 7) Added Validation as a software interface
 
 # 7. Communication Model Diagram
