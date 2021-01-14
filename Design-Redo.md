@@ -34,8 +34,8 @@
 ## D) Configuration
 ###  Use of Ethereum 
 – no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
-###  PostgreSQL database 
-– user information currently stored in a PostgreSQL database, no anticipated changes for storing this information in another format.
+###  SQLite database 
+– user information currently stored in a SQLite database, no anticipated changes for storing this information in another format.
 ###  Scalability 
 – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing.
 ###  Frontend to Backend API Connection
@@ -43,7 +43,7 @@
 ### Backend to Ethereum Connection 
 – no changes will be made here as connection is required to complete transactions.
 ## E) Security Requirements
-###  PostgreSQL database protection 
+###  SQLite database protection 
 – will be prevented via ORM, this will help ensure that the web app risk will be mitigated.
 ### Backend database 
 – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
