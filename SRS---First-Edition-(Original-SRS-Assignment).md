@@ -38,7 +38,7 @@ The following definitions will be assumed throughout the rest of the document.
 |MSB|Money Service Business|
 |N/A|Not Available|
 |ORM|Object Relational Mapper|
-|PL/pgSQL|Procedural Language / PostgreSQL|
+|PL/pgSQL|Procedural Language / SQLite3|
 |PoC|Proof of Concept|
 |QR Code|Quick Response Code|
 |SQL|Structured Query Language|
@@ -68,7 +68,7 @@ There are multiple parts of this document. First part will provide an overall de
 - Environment: It must function on mobile devices for customers to use.
 - Standards Compliance: These were issued by the software teams of their corresponding software:
       - ETH standards compliance
-      - PostgreSQL standards compliance
+      - SQLite3 standards compliance
       - AWS standards compliance
 - Schedule: The final deadline for this course is April 5, 2021, hence it must be completed within 6 months with no extensions as mandated by Professor Carette.
 - Budget: Client has the finances to fund the project for the next 2 years. However, given this project will be conducted under the course, there are no monetary constraints for this program.
@@ -88,7 +88,7 @@ Basic application access will be provided.
 ##  2.5 Assumptions and Dependencies
 - Hardware: The customers must have functioning mobile devices to use this application, and capable of running a web browser.
 - Software: These are the programs planned on being used to create the backend:
- PostgreSQL: Will be used to create the database to hold the customer user information
+ SQLite3: Will be used to create the database to hold the customer user information
  ETH platform: Will be used to create the virtual currency.
 OS: Linux
 Libraries: Solidity, Flask, web3.py
@@ -101,8 +101,8 @@ Will need to ensure that periodic meetings are held to validate the information 
 
 |Function| Software Element| Explanation|
 |------|------|------|
-|Login| API, PostgreSQL database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
-|Viewing Profile| PostgreSQL database, AWS| Customer database will hold information on users such as name, phone number|
+|Login| API, SQLite3 database, AWS| Once user enters credentials, API will communicate that with the backend which will then be verified via the customer information database|
+|Viewing Profile| SQLite3 database, AWS| Customer database will hold information on users such as name, phone number|
 |Transfer Funds| Ethereum| Will be the foundation of where blockchain will sit and allow for transfer of currency to occur from customer to customer.|
 
 ##  2.7 Stakeholders
@@ -145,7 +145,7 @@ N/A
 |ID| Name| Purpose| Interface|
 |-----|-----|-----|-----|
 |3.1.3-1|Ethereum smart contract| Digital currency (DANC coin) transactions on a blockchain| The backend will interact with the blockchain smart contract using web3.py. Data will be exchanged  in JSON-RPC format. Input: token wallet address of sender, token wallet of receiver, transfer amount Output: wallet balance |
-|3.1.3-2|PostgreSQL|Store user information| The backend will interact with the database through the ORM using CRUD operations. Input: user information, wallet information Output: user information, wallet information |
+|3.1.3-2|SQLite3|Store user information| The backend will interact with the database through the ORM using CRUD operations. Input: user information, wallet information Output: user information, wallet information |
 
 ## 3.2 Functional 
 |ID| Feature| Functionality| Description|
@@ -214,7 +214,7 @@ P99.9 < 5 minute transaction availability needs to be maintained. Users will be 
 
 ## 3.5
 ### 3.5.1 Installation
-Installation will occur via server environments, which will have configurations to be deployed. The deployment server url will need to be specified, and will auto-deploy to the server url in the .env file. A minimal server will be setup and will be deployed on AWS. The software is expected to run as the Python 3.7 interpreter runs on AWS Linux, which will be our target operating system. PostgreSQL will also run smoothly on AWS Linux.
+Installation will occur via server environments, which will have configurations to be deployed. The deployment server url will need to be specified, and will auto-deploy to the server url in the .env file. A minimal server will be setup and will be deployed on AWS. The software is expected to run as the Python 3.7 interpreter runs on AWS Linux, which will be our target operating system. SQLite3 will also run smoothly on AWS Linux.
 
 ### 3.5.2 Distribution
 The code will be hosted on Github’s servers, and the AWS Linux server access will be distributed to key stakeholders. The blockchain will be distributed on the Ethereum Network, and the backend will be hosted on AWS to minimize downtime and make distribution easy, as Amazon’s servers worldwide will be able to deliver content to geographically distributed areas, due to their high amount of servers.
