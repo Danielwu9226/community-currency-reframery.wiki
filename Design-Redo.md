@@ -5,18 +5,16 @@
 ###  API for Frontend to Backend 
 – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa
 ## B) Behavior
-###  Transaction: 
+###  Transaction Between Accounts 
 - Users will have the ability to make transactions between accounts and view previous history. Expansion of what users can also do will be included as the client proposes other ideas.
-###  Transfer DANC Coin 
+###  Bottleneck of transferring DANC Coin 
 – bottleneck of the system as worst case is 5 minutes per transaction. Users will prefer not to wait this long, currently exploring methods to reduce this on the backend or reduce wait time for users on the front end by accepting transactions first and then processing second.
 ## C) Hardware Specifics
 ###  None 
 - our software will be completely online.
 ## D) Configuration
 ###  Currency Operations 
-– currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc.
-###  Fault avoidance 
-– currently practicing standard programming practices such as peer reviews to avoid bugs in codebase. Anticipated changes seen here with more interaction with clients and their backend team to further prevent bugs and smoothen the system.
+– Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc.
 ## E) Security Requirements
 ###  User login Authentication & Authorization 
 – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session.
@@ -31,8 +29,8 @@
 ### Log in Method 
 - will remain the same with users inputting email and password.
 ## C) Hardware Specifics
-###  Client accessibility 
-– will use either mobile phones or desktop to access apps. No physical bank will exist.
+###  None
+– will be completely online.
 ## D) Configuration
 ###  Use of Ethereum 
 – no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
