@@ -497,9 +497,9 @@ Certain parts of the software can be easily ported to other platforms, whereas o
 |AWS SNS|$1.43|2000 GET / POST requests per month, 5 GB data transfer per month. |
 |AWS CloudFront|$0.50|Distribute traffic to decrease page load times for users.|
 |AWS RDS|$42.56|Amazon RDS service on a db.m1.small SQL database server.|
-|Ethereum Network Cost|$60.00|Assuming 100 transactions / month, at an average of 60 cents / transaction to be confirmed. [6]|
+|Ethereum Network Cost|$108 |Assuming 50 transactions / month, at an average of $2.16 / transaction to be confirmed (with price of one Ethereum being 1,391.65CAD). This is a revision from the original estimated cost due to the increase of the price of Ethereum. 36,307 is used gas per transfer with DANC smart contract. Price is calculated using current Ethereum price and amount of gas used. [6]|
 
-In total, the project is estimated to cost $141.83 per month.
+In total, the project is estimated to cost $189.83 per month to run on a small scale.
 
 ### 3.5.7 Deadline
 The final deadline for this course is April 5, 2021, hence it must be completed within 6 months, and be presented to the key stakeholders in April 2021.
@@ -519,12 +519,10 @@ Manual and automated testing will both be conducted. Two types of automated test
 
 [3] Stauffer, Jared. "What Is a Block Confirmation on Ethereum?" Medium. March 13, 2019. Accessed October 18, 2020. https://medium.com/@jaredstauffer/what-is-a-block-confirmation-on-ethereum-e27d29ca8c01.
 
-
 [4] Auth0.com. "JSON Web Tokens Introduction." JSON Web Token Introduction. Accessed October 18, 2020. https://jwt.io/introduction/.
 
 [5] "51% Attack." Privacy Canada. September 04, 2020. Accessed October 18, 2020. https://privacycanada.net/cryptocurrency/51-attack/.
 
-[6] “Average Transaction Fee (ETH).” BlockChair. Accessed October 18, 2020. https://blockchair.com/ethereum/charts/average-transaction-fee-eth
 
 
 
