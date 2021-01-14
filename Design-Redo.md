@@ -45,7 +45,7 @@ Link: [Hardware](https://github.com/CharlesZhang99/community-currency-reframery/
 – no changes here as entire software is currently built off of Ethereum blockchain as it has best use cases for client’s purpose.
 Link: [Smart Contract](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#313-software-interfaces)
 ###  SQLite database 
-– user information currently stored in a SQLite database as a prototype, will consider migrating to a more secure database, via Django can handle migrations and changes at a production level. 
+– user information currently stored in the SQLite database as a prototype, will consider migrating to a more secure database, via Django which can handle migrations and changes at a production level.
 ###  Scalability 
 – backend will be hosted on AWS, no changes seen here. AWS will be able to handle all current scalability concerns with the app such as automatic load balancing.
 Link: [Scalability](https://github.com/CharlesZhang99/community-currency-reframery/wiki/SRS---Second-Edition-(Design-Assignment)#331-performance)
