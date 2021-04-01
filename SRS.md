@@ -583,8 +583,8 @@ def checkInvalidRoutes(method, route_list):
 
 def handleInvalidRouteJson():
     return JsonResponse({
-        "message": "Invalid Route",
-        "http_code": "401 Unauthorized"
+        "message": "Invalid Method",
+        "http_code": "400 Bad Request"
     })
 
 
@@ -613,7 +613,6 @@ def getUser(email):
 def isInvalidVerificationCode(verification_code):
     return len(CustomUser.objects.filter(validate_code=verification_code)) != 1
 
-
 def getUserFromVerificationCode(verification_code):
     return CustomUser.objects.filter(validate_code=verification_code)[0]
 
@@ -629,7 +628,6 @@ def TransferTokens(request):
     :param request: http post request. Body contains sender email, receiver email, and amount
     :return: http response with transaction hash
     """
-    # TODO: JWT TOKEN
 
     # only allow POST request
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
