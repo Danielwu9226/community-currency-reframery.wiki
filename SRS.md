@@ -57,6 +57,8 @@ There are multiple parts of this document. First part will provide an overall de
 ## 2.2 Product Functions
 - Login: The user will need to authenticate themselves via the login system that will be created by the frontend team to enter into their account.
 - View current assets: Once logged in, the user can see their account information such as their current funds.
+- Buy products: The user can view from a list of items and add it to the cart for checkout.
+- Sell products: The user can list an item for sale which other customers can purchase.
 - View history: The user can also see the history of the transaction completed.
 - Transfer funds: The user will be able to send or receive funds from other customers who also use the application.
 
