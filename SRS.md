@@ -92,10 +92,10 @@ Basic application access will be provided.
  ETH platform: Will be used to create the virtual currency.
 OS: Linux
 Libraries: Solidity, Flask, web3.py
-Integrated Commercial Components: Azure/AWS
+Integrated Commercial Components: AWS
 - Backend to Frontend communication:
 There is a separate team working on the frontend hence the API created will need to function seamlessly with UI.
-Will need to ensure that periodic meetings are held to validate the information being passed back and forth between frontend and backend
+Will need to ensure that periodic meetings are held to validate the information being passed back and forth between frontend and backend. Update: Periodic meetings were held, on-going list of requirements updated between the two teams to ensure seamless communication. Teams constantly updated it with to-do items and completed tasks.
 
 ## 2.6 Apportioning of Requirements
 
