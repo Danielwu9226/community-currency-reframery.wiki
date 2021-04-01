@@ -667,7 +667,7 @@ P99.9 < 5 minute transaction availability needs to be maintained. Users will be 
 
 ## 3.5
 ### 3.5.1 Installation
-Installation will occur via server environments, which will have configurations to be deployed. The deployment server url will need to be specified, and will auto-deploy to the server url in the .env file. A minimal server will be setup and will be deployed on AWS. The software is expected to run as the Python 3.7 interpreter runs on AWS Linux, which will be our target operating system. PostgreSQL will also run smoothly on AWS Linux.
+Installation will occur via server environments, which will have configurations to be deployed. The deployment server URL will need to be specified, and will auto-deploy to the server URL in the .env file. A minimal server will be setup and will be deployed on AWS. The software is expected to run as the Python 3.7 interpreter runs on AWS Linux, which will be our target operating system. PostgreSQL will also run smoothly on AWS Linux.
 
 ### 3.5.2 Distribution
 The code will be hosted on Github’s servers, and the AWS Linux server access will be distributed to key stakeholders. The blockchain will be distributed on the Ethereum Network, and the backend will be hosted on AWS to minimize downtime and make distribution easy, as Amazon’s servers worldwide will be able to deliver content to geographically distributed areas, due to their high amount of servers.
@@ -700,7 +700,7 @@ The final deadline for this course is April 5, 2021, hence it must be completed 
 
 # 4. Verification
  
-Manual and automated testing will both be conducted. Two types of automated testing will be conducted - unit testing and integration testing. Each individual functionality will be tested both manually and automatically via the pytest module in Python 3. 95% code coverage will be aimed for while testing functionality. Testing the authentication side of our application can be done by providing mock data to see if the application responds correctly. Testing the transactions will need to be performed carefully to ensure the correct amount of money is being transferred to the correct wallet. Apart from these, error messages will also be tested to tell users if they run into an issue, such as insufficient funds, or incorrect login credentials.  
+Manual and automated testing were both conducted. Two types of automated testing were conducted - unit testing and integration testing. Each individual functionality was tested both manually and automatically via the pytest module in Python 3. 95% code coverage was aimed for while testing functionality. Testing the authentication side of our application was done by providing mock data to see if the application responds correctly. Testing the transactions was performed carefully to ensure the correct amount of money is being transferred to the correct wallet. Apart from these, error messages were also tested to tell users if they ran into an issue, such as insufficient funds, or incorrect login credentials.  
 
 # APPENDIX 
 
