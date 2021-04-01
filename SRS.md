@@ -263,7 +263,7 @@ Link:[Transaction](https://github.com/CharlesZhang99/community-currency-reframer
 Currency Operations – currently include having the ability to make a transaction between accounts and view previous transactions. Changes may include DANC currency to physical cash, transfer between multiple accounts at the same time, etc. 
 Link:[Currency Operations](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#currency-operations)
 
-- [Code](https://github.com/CharlesZhang99/community-currency-reframery/blob/4363c320e0c808595e95376d32a77bf8d3584dc5/backend/reframery/views.py):
+- [Code](https://github.com/Danielwu9226/community-currency-reframery/blob/master/backend/reframery/views.py):
 #### Login: 
 ```python
 def LoginView(request):
@@ -271,6 +271,15 @@ def LoginView(request):
         return handleInvalidRouteJson()
 
     data = json.loads(request.body)
+    
+    params = ["email", "password"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params):
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "400"
+        })
+    
     email = data['email']
     password = data['password']
     if not checkIfUserExists(email):
@@ -278,6 +287,8 @@ def LoginView(request):
     user = getUser(email)
     if not user.check_password(password):
         return authFailedJson()
+
+    return JsonResponse({"jwt": user.token})
 
     # TODO: RETURN JWT TOKEN
     return JsonResponse({"blah": "blah"})
@@ -288,17 +299,30 @@ def LoginView(request):
 def RegisterView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
-
     data = json.loads(request.body)
+    
+    params = ["email", "password"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params):
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "401"
+        })
+    
     email = data['email']
     password = data['password']
-
     if checkIfUserExists(email):
         return JsonResponse({
             "message": "User already exists.",
             "http_code": "404"
         })
-
+    try: 
+        validate_email(email)
+    except:
+        return JsonResponse({
+            "message": "Invalid email format",
+            "http_code": "401"
+        })
     user = CustomUser(email=email)
     user.set_password(password)
     user.save()
@@ -312,6 +336,12 @@ def RegisterView(request):
     wallet.save()
 
     verification_code = user.validate_code
+
+    return JsonResponse({
+        "message": "User successfully created.",
+        "http_code": "200",
+        "jwt": user.token
+    })
 
     # TODO:
     # sendVerificationEmail(email, verification_code)
@@ -329,11 +359,31 @@ def ForgotPasswordView(request):
         return handleInvalidRouteJson()
 
     data = json.loads(request.body)
+    params = ["email", "password"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params):
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "400"
+        })
     email = data['email']
     password = data['password']
+    
+    if len(password) == 0:
+        return JsonResponse({
+            "message": "Password cannot be empty",
+            "http_code": "401"
+        })
+    
     if not checkIfUserExists(email):
         return authFailedJson()
     user = getUser(email)
+    same_pass = user.check_password(password)
+    if same_pass:
+        return JsonResponse({
+            "message": "Please enter a different password",
+            "http_code": "403"
+            })
     user.set_password(password)
     user.save()
     return JsonResponse({
@@ -344,8 +394,16 @@ def ForgotPasswordView(request):
 def EmailConfirmationView(request, verification_code):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
+    
+    if len(verification_code) == 0:
+        return JsonResponse({
+                "message": "No verification code specified",
+                "http_code": "401"
+            })
+    
     if isInvalidVerificationCode(verification_code):
         return verificationFailedJson()
+    
     user = getUserFromVerificationCode(verification_code)
     user.validate_status = 1
     user.validate_time = datetime.now()
@@ -358,20 +416,21 @@ def EmailConfirmationView(request, verification_code):
 def GetAdminUsersView(request):
     if checkInvalidRoutes(request.method, ["POST", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
-    data = list(CustomUser.objects.filter(admin = 1))
+    data = CustomUser.objects.filter(admin = 1).values()
     return JsonResponse({
-                "data": data,
+                "data": [user['id'] for user in data],
                 "http_code": "200"
             })
 
 def GetUnvalidatedUsersView(request):
     if checkInvalidRoutes(request.method, ["POST", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
-    data = list(CustomUser.objects.filter(validate_status = 0))
+    data = CustomUser.objects.filter(validate_status = 0).values()
     return JsonResponse({
-                "data": data,
+                "data": [user['id'] for user in data],
                 "http_code": "200"
             })
+
 def CreateSubCategoryView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
@@ -390,9 +449,9 @@ def GetSubCategoriesView(request):
         return handleInvalidRouteJson()
     data = json.loads(request.body)
     user_id = data['user_id']
-    result = list(SubCategory.objects.filter(user_id = user_id))
+    result = SubCategory.objects.filter(user_id = user_id).values()
     return JsonResponse({
-                "data": result,
+                "data": list(result),
                 "http_code": "200"
             })
 
@@ -410,20 +469,28 @@ def CreateItemView(request):
     if checkInvalidRoutes(request.method, ["GET", "PUT", "DELETE"]):
         return handleInvalidRouteJson()
     data = json.loads(request.body)
+    params = ["category", "name", "price", "stock", "description", 'discount', "subcategory_id", "user_id"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params):
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "401"
+        })
+    
     category = data['category']
     name = data['name']
     price = data['price']
     stock = data['stock']
     desc = data['description']
     discount = data['discount']
-    subcategory_id = data['subcategory_id']
-    user_id = data['user_id']
+    subcategory_id = getSubCategoryFromId(data['subcategory_id'])
+    user_id = getUserById(data['user_id'])
     image = ""
     
-    item = Item(category, name, image, price, stock, desc, discount, subcategory_id, user_id)
+    item = Item(category = category, name = name, image = image, price = price, stock = stock, description = desc, discount = discount, subcategory_id = subcategory_id, user_id = user_id)
     item.save()
     return JsonResponse({
-            "data": item,
+            "data": item.id,
             "http_code": "201"
         })
 
@@ -463,7 +530,14 @@ def UpdateItemView(request):
 def GetItemView(request):
     if checkInvalidRoutes(request.method, ["PUT", "POST", "DELETE"]):
         return handleInvalidRouteJson()
-    data = json.loads(request.body)
+    data = request.GET
+    params = ["item_id"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params) or type(data['item_id']) != int:
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "401"
+        })
     item_id = data['item_id']
     item_list = Item.objects.filter(id = item_id)
     if not item_list:
@@ -473,7 +547,7 @@ def GetItemView(request):
         })
     item = item_list[0]
     return JsonResponse({
-        "data": item,
+        "data": item.id,
         "http_code": "200"
     })
 
@@ -481,8 +555,21 @@ def DeleteItemView(request):
     if checkInvalidRoutes(request.method, ["POST", "PUT", "GET"]):
         return handleInvalidRouteJson()
     data = json.loads(request.body)
+    params = ["item_id"]
+    validated_params = [param in data for param in params]
+    if not all(validated_params) or type(data['item_id']) != int:
+        return JsonResponse({
+            "message": "Invalid params",
+            "http_code": "401"
+        })
     item_id = data['item_id']
-    Item.objects.filter(id = item_id).delete()
+    filtered_item = Item.objects.filter(id = item_id)
+    if not filtered_item:
+        return JsonResponse({
+                "message": "Item not found",
+                "http_code": "404"
+            })
+    filtered_item.delete()
     return JsonResponse({
             "http_code": "204"
     })
