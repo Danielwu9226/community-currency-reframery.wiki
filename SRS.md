@@ -5,7 +5,7 @@ The purpose of the SRS document is to provide a complete description of the requ
 The intended audiences of this document are all stakeholders for this project including the front-end UI team, Reframery technical team, Reframery research team, as well as Dr. Jacques Carette. 
 
 ## 1.2 Scope
-The new Reframery DANC Coin cryptocurrency will be developed and first deployed in one Canadian city and advance to other cities in the country and the rest of the world. The system specified in this document pertains only to blockchain and functionality of the back-end of the system; database, cryptocurrency and transaction behaviours. The system excluded any hardware and front-end components and specifications to operate the system. 
+The new Reframery DANC Coin cryptocurrency will be developed and first deployed in one Canadian city (Hamilton, Ontario) and advanced to other cities in the country and the rest of the world. The system specified in this document pertains only to blockchain and functionality of the back-end of the system; database, cryptocurrency and transaction behaviors. The system excluded any hardware and front-end components and specifications to operate the system. 
 
 The goal is to create a back-end system to fulfill all front-end user interface functionalities and ultimately creating a trusted software to make easy nonmonetary transactions between parties without the third party system. 
 
@@ -50,12 +50,12 @@ There are multiple parts of this document. First part will provide an overall de
 
 # 2
 ## 2.1 Product Perspective
-  The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.).
+The product will be a new program designed completely from the ground up. It will be the backend which will consist of the blockchain, customer information database, and the API. The backend will be linked to the frontend (to be completed by a separate team) via the API. The backend will be built off of an Ethereum blockchain and will allow for the transactions of the virtual currency to occur. The customer information database will consist of the user’s information (name, phone number, etc.). 
 
 ![Product Perspective Flow Diagram](https://github.com/Danielwu9226/community-currency-reframery/blob/master/Images/ProductPerspective.JPG)
 
 ## 2.2 Product Functions
-- Login: The user will need to authenticate themselves via the login system that will be created by the frontend team to enter into their account.
+- Login: The user will authenticate themselves via the login system that was created by the frontend team to enter into their account.
 - View current assets: Once logged in, the user can see their account information such as their current funds.
 - Buy products: The user can view from a list of items and add it to the cart for checkout.
 - Sell products: The user can list an item for sale which other customers can purchase.
@@ -65,7 +65,7 @@ There are multiple parts of this document. First part will provide an overall de
 ![Product Functions Flow Diagram](https://github.com/Danielwu9226/community-currency-reframery/blob/master/Images/ProductFunctions.JPG) 
 
 ##  2.3 Product Constraints
-- Interface: Ensuring API connects with front-end as front-end is will be handled by separate team
+- Interface: Ensured API connects with front-end as front-end is will be handled by separate team
 - Client: Any requirements that Professor Benson and his team must be met. Currently, we are mandated to have the backend be based on blockchain model and a functioning API that connects to UI
 - Environment: It must function on mobile devices for customers to use.
 - Standards Compliance: These were issued by the software teams of their corresponding software:
@@ -76,7 +76,7 @@ There are multiple parts of this document. First part will provide an overall de
 - Budget: Client has the finances to fund the project for the next 2 years. However, given this project will be conducted under the course, there are no monetary constraints for this program.
 
 ## 2.4 User Characteristics
-There will be two types of user classifications for this application, administrator, and customer.
+There are two types of user classifications for this application, administrator, and customer.
  - Admin: This group will consist of the developers, the client, and the support team. They will be given top access to modify and support the application.
 Top security privileges will be provided.
 Root access privileges will be given.
@@ -86,7 +86,7 @@ Basic application access will be provided.
  Regardless of education level or experience, all customers will be treated equally and given the same privileges.
 
 ##  2.5 Assumptions and Dependencies
-- Hardware: The customers must have functioning mobile devices to use this application, and capable of running a web browser.
+- Hardware: The customers must have functioning mobile devices to use this application, and/or access to a capable PC for running a web browser.
 - Software: These are the programs planned on being used to create the backend:
  PostgreSQL: Will be used to create the database to hold the customer user information
  ETH platform: Will be used to create the virtual currency.
@@ -181,9 +181,9 @@ Link:[Use of Etheruem](https://github.com/CharlesZhang99/community-currency-refr
 #### Establishing connection with ETH network
 The backend interacts with the Ethereum network via an Ethereum node. The node we're using is provided by [infura](https://infura.io). When the connection is established, we query the network for the interface of our DANC contract. 
 ```python
-# Connect to ethereum node specified in config file
+# Connect to Ethereum node specified in config file
 web3 = Web3(Web3.HTTPProvider(config["http_provider"]))
-# Get the deployed DANC erc20 ethereum contract
+# Get the deployed DANC erc20 Ethereum contract
 contract = web3.eth.contract(address=config["contract_address"], abi=config["contract"]["abi"])
 ```
 
