@@ -251,7 +251,8 @@ def send_transaction(tx, key):
 - Design:
 > Data Representation
 Type of User Information - ID, Email, Password, Username, Phone Number, Community Name, Admin, Register Time, First Name, Last Name, Birthday, Company, User Image, Validate Status, Validate Time, Banned, Manager, Address, City, Province, Country, Post Code, Shopping Cart, Items. Further items may be added as project will be on-going. 
-API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
+
+> API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
 Link:[Type/API](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#type-of-user-information)
 
 > Behavior: 
@@ -599,9 +600,9 @@ Link:[Scalability](https://github.com/CharlesZhang99/community-currency-reframer
 ### 3.3.2 Security 
 |ID| Topic| Prevention| Description|
 |---|---|---|---|
-|3.3.2-1|User login Authentication & Authorization|JWT (JSON web tokens) |Users login to their account using an email and password.Users must be logged in to make account information changes and send transactions. JWT allows users to enter email and password |
-|3.3.2-2|SQL injection attack|ORM|SQL injection is one of the most common webapp risks. Using an ORM prevents this type of attack|
-|3.3.2-3|51% Ethereum network attack|Cost of mining power|A 51% attack on the ethereum network may lead to a double spending risk. [5] Double spending risk occurs when a malicious actor spends their DANC coin balance twice. It can be done when the attacker controls more than 50% of the total mining power on the network. However, this is highly unlikely due to the cost of obtaining over 50% the whole ethereum network mining power over a sustained period of time. |
+|3.3.2-1|User login Authentication & Authorization|JWT (JSON web tokens) |Users login to their account using an email and password. Users must be logged in to make account information changes and send transactions. JWT allows users to enter email and password |
+|3.3.2-2|SQL injection attack|ORM|SQL injection is one of the most common web app risks. Using an ORM prevents this type of attack|
+|3.3.2-3|51% Ethereum network attack|Cost of mining power|A 51% attack on the Ethereum network may lead to a double spending risk. [5] Double spending risk occurs when a malicious actor spends their DANC coin balance twice. It can be done when the attacker controls more than 50% of the total mining power on the network. However, this is highly unlikely due to the cost of obtaining over 50% the whole Ethereum network mining power over a sustained period of time. |
 
 - Design:
 > User login Authentication & Authorization – will be prevented via JWT (JSON web tokens). Because users will login to their account using their email and password, stronger security measures will be put in place. Currently, basic security measures are in place to help prevent intruders. JWT will allow users to log in once throughout the whole session. 
@@ -610,10 +611,10 @@ Link:[User Login](https://github.com/CharlesZhang99/community-currency-reframery
 > 51% Ethereum Network Attack – prevention will be from the cost of mining powers. This essentially causes double spending when a malicious actor spends their DANC coin balance twice. Highly unlikely for this to occur, however given the importance of the currency to every single customer, we anticipate stronger measures potentially being put in place as we move down the road with the client.
 Link:[51%](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#51-ethereum-network-attack)
 
-> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the webapp risk will be mitigated. 
+> PostgreSQL database protection – will be prevented via ORM, this will help ensure that the web app risk will be mitigated. 
 Link:[Postgres](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#postgresql-database-protection)
 
-> Backend database – will be hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
+> Backend database – hosted on AWS, no changes required for security measures here as those measures are already in place by AWS.
 Link: [Backend](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#backend-database)
 
 - Code:
