@@ -250,7 +250,7 @@ def send_transaction(tx, key):
 |3.2-5|Verification|Verify if data provided by the user is valid or not.| Verifies if data provided is valid or not valid. Returns error codes if it is not valid, in line with the HTTP specification.|
 - Design:
 > Data Representation
-Type of User Information - may vary based on how much intel client wants to store. 
+Type of User Information - ID, Email, Password, Username, Phone Number, Community Name, Admin, Register Time, First Name, Last Name, Birthday, Company, User Image, Validate Status, Validate Time, Banned, Manager, Address, City, Province, Country, Post Code, Shopping Cart, Items. Further items may be added as project will be on-going. 
 API for Frontend to Backend – type of variables from frontend to backend will see changes as more and more features are implemented to both ends. Type of usability is currently expanding, and hence more information will be required to be transferred from frontend to backend and vice versa. 
 Link:[Type/API](https://github.com/CharlesZhang99/community-currency-reframery/wiki/Design#type-of-user-information)
 
